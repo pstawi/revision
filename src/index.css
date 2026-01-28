@@ -1,0 +1,400 @@
+/* ============================================
+   STYLES NÉO-RÉTRO / SYNTHWAVE
+   Thème inspiré des années 80-90 avec néons
+   ============================================ */
+
+/* Import de la police Orbitron (style arcade/futuriste) */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap");
+
+/* ===== VARIABLES GLOBALES ===== */
+:root {
+  /* Police principale avec fallbacks */
+  font-family: "Orbitron", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: #f8f9ff;
+  /* Fond dégradé radial : violet → bleu → noir */
+  background: radial-gradient(circle at top, #3a1c71 0, #1a2a6c 35%, #000000 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== RESET & BASE ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Inclut padding et border dans la largeur totale */
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Même dégradé que :root pour cohérence */
+  background: radial-gradient(circle at top, #3a1c71 0, #1a2a6c 35%, #000000 100%);
+  color: #f8f9ff;
+  position: relative;
+  overflow-x: hidden; /* Évite scroll horizontal sur animations */
+}
+
+/* Liens en rose néon */
+a {
+  font-weight: 500;
+  color: #ff6ec7;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ff9ee6; /* Rose plus clair au survol */
+}
+
+/* ============================================
+   COMPOSANTS PRINCIPAUX
+   ============================================ */
+
+/* --- Container principal de l'application --- */
+.neo-app {
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  isolation: isolate; /* Crée un nouveau contexte d'empilement */
+}
+
+/* ===== FOND ANIMÉ SYNTHWAVE ===== */
+
+/* Couche de fond : contient soleil, grille et scanlines */
+.neo-bg-layer {
+  position: fixed;        /* Fixe sur toute la page */
+  inset: 0;               /* top, right, bottom, left = 0 */
+  z-index: -2;            /* Derrière tout le contenu */
+  pointer-events: none;   /* Ne bloque pas les clics */
+  overflow: hidden;
+}
+
+/* Soleil néon (style sunset synthwave) */
+.neo-bg-sun {
+  position: absolute;
+  top: -18%;              /* Partiellement hors écran */
+  left: 50%;
+  transform: translateX(-50%); /* Centre horizontalement */
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;     /* Cercle parfait */
+  /* Dégradé jaune → rose → violet */
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.25) 0,
+      rgba(255, 255, 255, 0) 20%
+    ),
+    linear-gradient(180deg, #fffb9a 0%, #ff6ec7 45%, #b21f7b 100%);
+  /* Glow rose autour du soleil */
+  box-shadow:
+    0 0 120px rgba(255, 110, 199, 0.7),
+    0 0 220px rgba(255, 185, 115, 0.95);
+  filter: blur(0.3px);
+  opacity: 0.9;
+}
+
+/* Grille 3D perspective (style Tron) */
+.neo-bg-grid {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  /* Perspective 3D + rotation X pour effet de profondeur */
+  transform: translateX(-50%) perspective(650px) rotateX(72deg);
+  width: 200vw;           /* Plus large que l'écran */
+  height: 120vh;
+  /* Création de la grille avec 2 gradients linéaires perpendiculaires */
+  background-image:
+    linear-gradient(#00f5ff 1.4px, transparent 1.4px),        /* Lignes horizontales */
+    linear-gradient(90deg, #00f5ff 1.4px, transparent 1.4px); /* Lignes verticales */
+  background-size: 40px 40px;  /* Espacement de la grille */
+  background-position: 0 0;
+  opacity: 0.6;
+  box-shadow: 0 0 80px rgba(0, 245, 255, 0.55); /* Glow cyan */
+  animation: neo-grid-move 14s linear infinite;  /* Animation défilement */
+}
+
+/* Scanlines (effet écran CRT) */
+.neo-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  /* Lignes horizontales fines répétées */
+  background-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 1px,
+    rgba(0, 0, 0, 0) 3px
+  );
+  background-size: 100% 3px;
+  opacity: 0.35;
+  mix-blend-mode: soft-light; /* Effet de fusion douce */
+}
+
+/* Animation de défilement de la grille */
+@keyframes neo-grid-move {
+  from {
+    background-position-y: 0;
+  }
+  to {
+    background-position-y: 40px; /* Déplace de la hauteur d'une cellule */
+  }
+}
+
+/* ===== CONTAINER PRINCIPAL (SHELL) ===== */
+/* Carte centrale contenant tout le contenu */
+.neo-shell {
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(5, 5, 25, 0.9);  /* Fond sombre semi-transparent */
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* Triple glow : rose, cyan et bordure subtile */
+  box-shadow:
+    0 0 40px rgba(255, 0, 153, 0.35),      /* Glow rose */
+    0 0 90px rgba(0, 255, 255, 0.25),      /* Glow cyan */
+    0 0 0 1px rgba(255, 255, 255, 0.04);   /* Bordure lumineuse */
+  padding: 2.5rem 2rem 2rem;
+  backdrop-filter: blur(16px);  /* Effet de flou sur le fond */
+}
+
+/* ===== TYPOGRAPHIE ===== */
+
+/* Titre principal avec dégradé cyan → rose */
+.neo-title {
+  font-size: 2.4rem;
+  letter-spacing: 0.12em;         /* Espacement large type arcade */
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  /* Dégradé appliqué au texte */
+  background: linear-gradient(120deg, #00f5ff, #ff6ec7);
+  -webkit-background-clip: text;  /* Clip pour webkit */
+  background-clip: text;
+  color: transparent;             /* Texte transparent pour voir le dégradé */
+}
+
+/* Sous-titre */
+.neo-subtitle {
+  text-align: center;
+  color: #b0b4ff;       /* Bleu lavande clair */
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+/* Séparateur lumineux horizontal */
+.neo-glow-divider {
+  height: 1px;
+  width: 100%;
+  margin: 1.5rem 0 2rem;
+  /* Dégradé de gauche à droite : transparent → cyan → rose → transparent */
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 245, 255, 0.6),
+    rgba(255, 110, 199, 0.6),
+    transparent
+  );
+  /* Double glow autour de la ligne */
+  box-shadow:
+    0 0 10px rgba(0, 245, 255, 0.3),
+    0 0 18px rgba(255, 110, 199, 0.25);
+}
+
+/* ===== CARTES (MOTOS) ===== */
+
+/* Carte individuelle de moto */
+.neo-card {
+  background: radial-gradient(circle at top left, #1f1147, #050519 65%); /* Dégradé violet → noir */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  /* Ombre profonde + glow cyan subtil */
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(0, 231, 255, 0.22);
+  /* Transitions fluides pour les effets hover */
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+/* Effet hover : lévitation + glow rose intense */
+.neo-card:hover {
+  transform: translateY(-4px) translateZ(0); /* Monte de 4px */
+  border-color: rgba(255, 110, 199, 0.7);    /* Bordure rose */
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.95),         /* Ombre plus profonde */
+    0 0 40px rgba(255, 110, 199, 0.45);      /* Glow rose */
+}
+
+/* ===== TEXTE DES CARTES ===== */
+
+/* Titre de carte (marque + modèle) */
+.neo-card-title {
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Texte de métadonnées (infos secondaires) */
+.neo-meta {
+  font-size: 0.9rem;
+  color: #c0c4ff;  /* Bleu lavande */
+}
+
+/* Labels des champs (ex: "CYLINDRÉE", "TYPE") */
+.neo-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7c80ff;  /* Bleu-violet */
+}
+
+/* ===== BOUTONS ===== */
+
+/* Bouton primaire (rose néon, pour "Rechercher") */
+.neo-btn-primary {
+  --neo-primary: #ff6ec7;
+  --neo-primary-soft: rgba(255, 110, 199, 0.18);
+
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;  /* Complètement arrondi (capsule) */
+  border: 1px solid rgba(255, 110, 199, 0.9);
+  /* Fond dégradé rose vif */
+  background: radial-gradient(circle at top left, #ff6ec7, #ff0099);
+  color: #050519;        /* Texte sombre pour contraste */
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* Double glow rose autour du bouton */
+  box-shadow:
+    0 0 16px rgba(255, 110, 199, 0.5),
+    0 0 40px rgba(255, 110, 199, 0.3);
+  transition:
+    transform 140ms ease-out,
+    box-shadow 140ms ease-out,
+    background 140ms ease-out;
+}
+
+/* Hover : lévitation + intensification du glow */
+.neo-btn-primary:hover {
+  transform: translateY(-1px);  /* Monte légèrement */
+  /* Glow rose + cyan pour effet multicolore */
+  box-shadow:
+    0 0 30px rgba(255, 110, 199, 0.7),
+    0 0 80px rgba(0, 245, 255, 0.35);
+  /* Fond plus clair */
+  background: radial-gradient(circle at top left, #ff9ee0, #ff2fb0);
+}
+
+/* Bouton outline (cyan néon, pour "Voir détails") */
+.neo-btn-outline {
+  border-radius: 999px;
+  border: 1px solid rgba(0, 245, 255, 0.7); /* Bordure cyan */
+  color: #e5f9ff;
+  background: rgba(4, 10, 32, 0.7);         /* Fond sombre transparent */
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  padding-inline: 1.75rem;
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.45); /* Glow cyan */
+}
+
+/* Hover : fond légèrement cyan + texte blanc */
+.neo-btn-outline:hover {
+  background: rgba(0, 245, 255, 0.12);
+  color: #ffffff;
+}
+
+/* ===== FORMULAIRES ===== */
+
+/* Labels des champs de formulaire */
+.neo-form-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9ea3ff;  /* Bleu lavande */
+  margin-bottom: 0.35rem;
+}
+
+/* Champs de saisie (inputs) */
+.neo-input {
+  background: rgba(4, 10, 32, 0.85) !important; /* Fond sombre transparent */
+  border-radius: 999px !important;              /* Complètement arrondi */
+  border: 1px solid rgba(158, 163, 255, 0.55) !important; /* Bordure bleu-violet */
+  color: #f2f3ff !important;                    /* Texte clair */
+}
+
+/* Focus sur input : bordure rose + glow multicolore */
+.neo-input:focus {
+  border-color: #ff6ec7 !important;  /* Bordure rose */
+  /* Double glow : cyan + rose */
+  box-shadow:
+    0 0 0 1px rgba(0, 245, 255, 0.4),
+    0 0 18px rgba(255, 110, 199, 0.45) !important;
+}
+
+/* ===== BADGES ===== */
+
+/* Badge année (cyan, ex: "ANNÉE 2020") */
+.neo-badge-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(0, 245, 255, 0.16);  /* Fond cyan transparent */
+  color: #d9fbff;                        /* Texte cyan clair */
+  font-size: 0.7rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+/* Badge pilule (rose, pour type de moto) */
+.neo-badge-pill {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 110, 199, 0.16); /* Fond rose transparent */
+  color: #ffe9f7;                        /* Texte rose clair */
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ===== GRILLE DE DÉTAILS ===== */
+/* Layout de la page Details : 2 colonnes (infos + sidebar) */
+.neo-details-grid {
+  display: grid;
+  /* Colonne gauche plus large (1.6x) que la droite (1x) */
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+/* ===== RESPONSIVE (MOBILE) ===== */
+@media (max-width: 768px) {
+  /* Réduction du padding sur mobile */
+  .neo-shell {
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
+
+  /* Titre plus petit sur mobile */
+  .neo-title {
+    font-size: 1.7rem;
+  }
+
+  /* Grille en 1 colonne sur mobile */
+  .neo-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
